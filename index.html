@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171321">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Raadhu's Melodies Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#171321;--panel:#241d32;--muted:#b8adc8;--pink:#f2a6c8;--line:#40344f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#171321,#30203b);font:16px system-ui;color:#fff}
+main{max-width:850px;margin:auto;padding:24px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;margin:0}.sub{color:var(--muted);margin:6px 0 22px}.pill{border:1px solid #6b536f;border-radius:99px;padding:6px 10px;color:#f8c8df;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.card{background:#241d32;border:1px solid var(--line);border-radius:17px;padding:17px}
+.k{font-size:12px;color:var(--muted)}.v{font-size:28px;font-weight:750;margin-top:8px}.section{margin-top:24px}h2{font-size:18px}
+input,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px;background:#171321;color:white}
+button{background:#8d4771;border:0;font-weight:650;cursor:pointer}.row{display:flex;gap:8px;flex-wrap:wrap}.row input{width:100%;max-width:190px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px 7px;border-bottom:1px solid var(--line);font-size:14px}
+.note{color:var(--muted);font-size:13px;line-height:1.5}.warn{color:#ffd6a5}.footer{margin-top:24px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body><main>
+<div class="top"><h1>🎵 Raadhu's Melodies</h1><span class="pill">CREATOR DASHBOARD · BETA</span></div>
+<p class="sub">A simple home for your Facebook Reels and YouTube Shorts performance.</p>
+<div class="grid">
+<div class="card"><div class="k">Facebook followers</div><div class="v" id="fbFollowers">2,408</div></div>
+<div class="card"><div class="k">Top Facebook Reel</div><div class="v">68.3K</div><div class="k">O Saathi Re · user-reported</div></div>
+<div class="card"><div class="k">YouTube top Shorts</div><div class="v">1.4K</div><div class="k">Kati Patang · user-reported</div></div>
+<div class="card"><div class="k">API connection</div><div class="v" style="font-size:20px;color:#ffd6a5">Not connected</div><div class="k">No live data yet</div></div>
+</div>
+<section class="section card">
+<h2>Update your snapshot</h2>
+<p class="note">These are manual notes only. They do not fetch data from Facebook or YouTube.</p>
+<div class="row">
+<label class="k">FB followers<br><input id="fbInput" type="number" min="0" value="2408"></label>
+<label class="k">YT subscribers<br><input id="ytInput" type="number" min="0" placeholder="Enter count"></label>
+<label class="k">Latest Reel views<br><input id="reelInput" type="number" min="0" placeholder="Enter count"></label>
+</div><p><button id="save">Save snapshot on this device</button></p><p id="saved" class="note" aria-live="polite"></p>
+</section>
+<section class="section card">
+<h2>What comes next</h2>
+<table><tr><th>Connection</th><th>Status</th></tr>
+<tr><td>YouTube Data API</td><td class="warn">Awaiting secure OAuth setup</td></tr>
+<tr><td>YouTube Analytics API</td><td class="warn">Awaiting secure OAuth setup</td></tr>
+<tr><td>Facebook / Meta</td><td class="warn">Not connected</td></tr></table>
+<p class="note">For real analytics, this site still needs a secure backend and official Google/Meta authorization. Do not put OAuth client secrets or access tokens in this public repository.</p>
+</section>
+<p class="footer">Raadhu's Melodies · Dashboard preview · Data shown above is a previously user-reported snapshot, not a live feed.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$("save").addEventListener("click",()=>{
+ const d={fb:$("fbInput").value,yt:$("ytInput").value,reel:$("reelInput").value,updated:new Date().toLocaleString()};
+ try{localStorage.setItem("raadhuSnapshot",JSON.stringify(d));$("fbFollowers").textContent=Number(d.fb||0).toLocaleString();$("saved").textContent="Saved on this device: "+d.updated+" (manual snapshot).";}
+ catch(e){$("saved").textContent="Could not save on this browser.";}
+});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
